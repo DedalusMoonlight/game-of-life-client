@@ -1,0 +1,77 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: var(--background-color);
+}
+
+.registerCard {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  background-color: var(--panel-background);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.registerCard h2 {
+  text-align: center;
+  margin: 0 0 24px 0;
+  font-size: 2rem;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.registerButton {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.registerButton:disabled {
+    background-color: #a0c3e8;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #ef4444;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.loginLink {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-secondary);
+}
+
+.loginLink a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+}

@@ -1,0 +1,123 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--panel-background);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+}
+
+.commentList {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+}
+
+.commentAvatar {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.commentBody {
+    background-color: var(--background-color);
+    padding: 10px 14px;
+    border-radius: 12px;
+    width: 100%;
+}
+
+.commentUser {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.commentText {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.noComments {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.commentForm {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.commentForm input {
+  flex-grow: 1;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 0 16px;
+  outline: none;
+}
+
+.commentForm button {
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 0 20px;
+  background-color: var(--accent-color);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+}
