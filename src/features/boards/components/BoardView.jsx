@@ -1,63 +1,132 @@
-import React, { useMemo, useCallback, useState } from 'react';
-import useBoardState from '../hooks/useBoardState';
+import React, { useCallback, useState, useEffect, useRef, useMemo } from 'react';
 import Cell from './Cell';
+import styles from './BoardView.module.css';
 
-export default function BoardView({ boardId, cols = 32, rows = 24 }) {
-  const { state, status, toggleCell, control, refresh, ready, setSpeed } = useBoardState(boardId, { cols, rows });
-  const [speed, setLocalSpeed] = useState(300);
+function getLine(x0, y0, x1, y1) {
+  const points = [];
+  const dx = Math.abs(x1 - x0);
+  const dy = Math.abs(y1 - y0);
+  const sx = (x0 < x1) ? 1 : -1;
+  const sy = (y0 < y1) ? 1 : -1;
+  let err = dx - dy;
 
-  // derive grid - if state absent, build empty grid of given size
-  const grid = useMemo(() => {
-    const width = state?.width || cols;
-    const height = state?.height || rows;
-    const map = new Map();
-    (state?.cells || []).forEach(c => map.set(`${c.x},${c.y}`, c));
-    const result = [];
-    for (let y = 0; y < height; y++) {
-      const row = [];
-      for (let x = 0; x < width; x++) {
-        row.push(map.get(`${x},${y}`) || { x, y, value: 0 });
-      }
-      result.push(row);
+  while (true) {
+    points.push({ x: x0, y: y0 });
+    if ((x0 === x1) && (y0 === y1)) break;
+    let e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x0 += sx; }
+    if (e2 < dx) { err += dx; y0 += sy; }
+  }
+  return points;
+}
+
+export default function BoardView({ state, cols, rows, patchCells }) {
+  const [isDragging, setIsDragging] = useState(false);
+  const gridRef = useRef(null);
+  const lastPosRef = useRef(null);
+  const flippedInDragRef = useRef(new Set());
+
+  const liveSet = useMemo(() => new Set((state?.cells || []).map(c => `${c.x},${c.y}`)), [state?.cells]);
+
+  const getCellCoordsFromEvent = useCallback((e) => {
+    if (!gridRef.current) return null;
+    const rect = gridRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cellWidth = rect.width / cols;
+    const cellHeight = rect.height / rows;
+    const col = Math.floor(x / cellWidth);
+    const row = Math.floor(y / cellHeight);
+    if (col >= 0 && col < cols && row >= 0 && row < rows) {
+      return { x: col, y: row };
     }
-    return result;
-  }, [state, cols, rows]);
+    return null;
+  }, [cols, rows]);
 
-  const onToggle = useCallback((cell) => toggleCell(cell), [toggleCell]);
+  const handleMouseDown = useCallback((e) => {
+    e.preventDefault();
+    setIsDragging(true);
+    flippedInDragRef.current.clear();
+    
+    const coords = getCellCoordsFromEvent(e);
+    if (coords) {
+      const coordKey = `${coords.x},${coords.y}`;
+      const isAlive = liveSet.has(coordKey);
+      
+      flippedInDragRef.current.add(coordKey);
+      patchCells([{ ...coords, value: isAlive ? 0 : 1 }]);
+      lastPosRef.current = coords;
+    }
+  }, [getCellCoordsFromEvent, liveSet, patchCells]);
 
-  const onSpeedChange = (e) => {
-    const v = Number(e.target.value);
-    setLocalSpeed(v);
-    setSpeed(v);
-  };
+  const handleMouseMove = useCallback((e) => {
+    if (!isDragging) return;
+    
+    const currentPos = getCellCoordsFromEvent(e);
+    if (!currentPos) return;
+
+    const lastPos = lastPosRef.current;
+    if (lastPos && (lastPos.x !== currentPos.x || lastPos.y !== currentPos.y)) {
+      const line = getLine(lastPos.x, lastPos.y, currentPos.x, currentPos.y);
+      const patchesToCommit = [];
+
+      line.forEach(pos => {
+        const coordKey = `${pos.x},${pos.y}`;
+        if (!flippedInDragRef.current.has(coordKey)) {
+          flippedInDragRef.current.add(coordKey);
+          const isAlive = liveSet.has(coordKey);
+          patchesToCommit.push({ ...pos, value: isAlive ? 0 : 1 });
+        }
+      });
+      
+      if (patchesToCommit.length > 0) {
+        patchCells(patchesToCommit);
+      }
+    }
+    lastPosRef.current = currentPos;
+  }, [isDragging, getCellCoordsFromEvent, liveSet, patchCells]);
+  
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+    lastPosRef.current = null;
+    flippedInDragRef.current.clear();
+  }, []);
+  
+  useEffect(() => {
+    window.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [handleMouseUp]);
+
+  const cellPositions = useMemo(() => {
+    const positions = [];
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        positions.push({ x, y });
+      }
+    }
+    return positions;
+  }, [cols, rows]);
 
   return (
-    <div>
-      <div style={{ marginBottom: 10 }}>
-        <button onClick={() => control('start')}>Start</button>
-        <button onClick={() => control('pause')}>Pause</button>
-        <button onClick={() => control('step')}>Step</button>
-        <button onClick={() => control('reset')}>Reset</button>
-        <button onClick={refresh}>Refresh</button>
-        <span style={{ marginLeft: 12 }}>Speed (ms): </span>
-        <input type="range" min="50" max="1000" step="10" value={speed} onChange={onSpeedChange} />
-        <span style={{ marginLeft: 8 }}>{speed} ms</span>
-      </div>
-
-      <div style={{ marginBottom: 8 }}>
-        WS: {ready ? 'connected' : 'disconnected'} • Status: {status} • Generation: {state?.generation ?? 0}
-      </div>
-
+    <div className={styles.container}>
       <div
+        ref={gridRef}
+        className={styles.grid}
         style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${grid[0]?.length || cols}, 20px)`,
-          gap: 0,
-          marginTop: 10,
+          gridTemplateColumns: `repeat(${cols}, 1fr)`,
+          gridTemplateRows: `repeat(${rows}, 1fr)`,
+          cursor: isDragging ? 'crosshair' : 'default',
         }}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
       >
-        {grid.flat().map(cell => (
-          <Cell key={`${cell.x}:${cell.y}`} cell={cell} onToggle={onToggle} />
+        {cellPositions.map(pos => (
+          <Cell
+            key={`${pos.x}:${pos.y}`}
+            cell={{ ...pos, value: liveSet.has(`${pos.x},${pos.y}`) ? 1 : 0 }}
+          />
         ))}
       </div>
     </div>

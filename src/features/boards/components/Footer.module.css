@@ -1,0 +1,39 @@
+.footer {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.playbackControls {
+  display: flex;
+  gap: 16px;
+  background-color: var(--panel-background);
+  padding: 8px 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.playbackControls button {
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.playbackControls button:hover {
+  background-color: var(--background-color);
+  color: var(--accent-color);
+}
+
+.playbackControls button:active {
+  transform: scale(0.95);
+  background-color: #e2e8f0;
+}

@@ -1,18 +1,10 @@
 import React from 'react';
+import styles from './Cell.module.css';
 
-export default function Cell({ cell, onToggle }) {
-  const style = {
-    width: 20,
-    height: 20,
-    backgroundColor: cell.value ? '#333' : '#eee',
-    border: '1px solid #ccc',
-    cursor: 'pointer',
-  };
+export default function Cell({ cell }) {
+  const cellClass = `${styles.cell} ${cell.value ? styles.alive : styles.dead}`;
+
   return (
-    <div
-      style={style}
-      onClick={() => onToggle(cell)}
-      title={`(${cell.x}, ${cell.y}) = ${cell.value}`}
-    />
+    <div className={cellClass} />
   );
 }
