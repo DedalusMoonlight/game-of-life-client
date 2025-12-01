@@ -37,3 +37,8 @@
   transform: scale(0.95);
   background-color: #e2e8f0;
 }
+
+.icon {
+  width: 24px;
+  height: 24px;
+}

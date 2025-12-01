@@ -7,9 +7,24 @@
   background-color: var(--panel-background);
   box-shadow: var(--shadow);
   z-index: 10;
+  flex-shrink: 0;
+  transition: background-color 0.3s;
 }
 
 .logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent-color);
+}
+
+.logo h1 {
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -19,12 +34,12 @@
 .nav {
   display: flex;
   gap: 12px;
+  align-items: center;
 }
 
 .navButton {
   background: none;
   border: none;
-  font-size: 1.5rem;
   cursor: pointer;
   padding: 8px;
   border-radius: 50%;
@@ -34,8 +49,26 @@
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s ease;
+  color: var(--text-secondary);
 }
 
 .navButton:hover {
   background-color: var(--background-color);
+}
+
+.navButton.active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-color);
+  margin: 0 4px;
 }
