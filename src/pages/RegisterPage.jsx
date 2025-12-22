@@ -22,7 +22,22 @@ export default function RegisterPage() {
       await register(username, password, email);
       navigate('/profile');
     } catch (err) {
-      setError(err.message);
+      console.error('Registration error details:', err);
+      console.error('Error response:', err.response);
+      console.error('Error message:', err.message);
+      
+      let msg = "Registration failed";
+      if (err.response) {
+        // Сервер вернул ответ с ошибкой
+        msg = err.response.data?.detail || err.response.data?.message || `Server error: ${err.response.status}`;
+      } else if (err.request) {
+        // Запрос был отправлен, но ответа не получено
+        msg = "No response from server. Check your connection.";
+      } else {
+        // Ошибка при настройке запроса
+        msg = err.message || "Registration failed";
+      }
+      setError(msg);
     } finally {
       setIsLoading(false);
     }

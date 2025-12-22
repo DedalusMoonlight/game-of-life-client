@@ -1,7 +1,13 @@
-import React, { createContext, useState, useContext } from 'react';
-import { mockCurrentUser } from '../../mockData';
+import React, { createContext, useState, useContext, useEffect } from 'react';
+import api from '../../lib/axios';
 
-const AuthContext = createContext();
+const AuthContext = createContext({
+  user: null,
+  login: async () => {},
+  register: async () => {},
+  logout: () => {},
+  loading: true,
+});
 
 export function useAuth() {
   return useContext(AuthContext);
@@ -9,42 +15,72 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+      
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const { data } = await api.get('/auth/me');
+        setUser(data);
+      } catch (error) {
+        console.error("Session check failed", error);
+        localStorage.removeItem('token');
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    checkUser();
+  }, []);
 
   const login = async (username, password) => {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        if (username === 'user' && password === 'password') {
-          setUser(mockCurrentUser);
-          resolve(mockCurrentUser);
-        } else {
-          reject(new Error('Invalid username or password'));
-        }
-      }, 1000);
-    });
+    const { data } = await api.post('/auth/login', { username, password });
+    localStorage.setItem('token', data.access_token);
+    
+    const userRes = await api.get('/auth/me');
+    setUser(userRes.data);
+    return userRes.data;
   };
 
   const register = async (username, password, email) => {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        if (username === 'user') {
-          reject(new Error('Username is already taken'));
-        } else {
-          const newUser = { 
-            id: `u${Date.now()}`,
-            name: username, 
-            username: username,
-            email: email,
-            avatar: '👤',
-            bio: 'New member of the Game of Life community.'
-          };
-          setUser(newUser);
-          resolve(newUser);
-        }
-      }, 1000);
-    });
+    try {
+      // Отправляем данные на бэкенд
+      const { data } = await api.post('/auth/signup', { username, password, email }); 
+      
+      if (!data || !data.access_token) {
+        throw new Error('Registration failed: No token received');
+      }
+      
+      localStorage.setItem('token', data.access_token);
+      
+      // Получаем информацию о пользователе
+      try {
+        const userRes = await api.get('/auth/me');
+        setUser(userRes.data);
+        return userRes.data;
+      } catch (meError) {
+        console.warn('Failed to fetch user info after registration, but registration was successful', meError);
+        // Регистрация успешна, но не удалось получить данные пользователя
+        // Это не критично, пользователь может обновить страницу
+        return { username, email };
+      }
+    } catch (error) {
+      console.error('Registration error:', error);
+      // Пробрасываем ошибку дальше для обработки в компоненте
+      throw error;
+    }
   };
 
   const logout = () => {
+    localStorage.removeItem('token');
     setUser(null);
   };
 
@@ -53,11 +89,12 @@ export function AuthProvider({ children }) {
     login,
     logout,
     register,
+    loading
   };
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {!loading && children}
     </AuthContext.Provider>
   );
 }

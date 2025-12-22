@@ -6,13 +6,13 @@
   box-shadow: var(--shadow);
   overflow: hidden;
   padding: 10px;
-  transition: background-color 0.3s;
 }
 
 .grid {
   display: grid;
   width: 100%;
   height: 100%;
-  border-top: 1px solid var(--cell-border-color);
-  border-left: 1px solid var(--cell-border-color);
+  border-top: 1px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  background-color: var(--input-background);
 }

@@ -1,0 +1,36 @@
+.themeButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--panel-background);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+
+.themeButton:hover {
+  background-color: var(--background-color);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+.themeButton:active {
+  transform: scale(0.95);
+}
+
+.themeIcon {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+

@@ -5,9 +5,11 @@ import MainPage from '../pages/MainPage';
 import ChatPage from '../pages/ChatPage';
 import ProfilePage from '../pages/ProfilePage';
 import CommunityPage from '../pages/CommunityPage';
+import MyPatternsPage from '../pages/MyPatternsPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import ThemeToggle from './components/ThemeToggle';
 import { PatternProvider } from './context/PatternContext';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -34,12 +36,15 @@ export default function App() {
             <Header />
             <main style={contentStyles}>
               <Routes>
-                <Route path="/" element={<Navigate to="/game" replace />} />
+                <Route path="/" element={<Navigate to="/community" replace />} />
                 <Route path="/game" element={<MainPage />} />
                 <Route path="/community" element={<CommunityPage />} />
                 <Route path="/chat" element={<ChatPage />} />
+                
+                {/* Исправление: Добавлен маршрут логина */}
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                
                 <Route 
                   path="/profile" 
                   element={
@@ -48,8 +53,17 @@ export default function App() {
                     </ProtectedRoute>
                   } 
                 />
+                <Route 
+                  path="/my-patterns" 
+                  element={
+                    <ProtectedRoute>
+                      <MyPatternsPage />
+                    </ProtectedRoute>
+                  } 
+                />
               </Routes>
             </main>
+            <ThemeToggle />
           </div>
         </PatternProvider>
       </AuthProvider>

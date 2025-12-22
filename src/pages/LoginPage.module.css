@@ -19,6 +19,7 @@
   text-align: center;
   margin: 0 0 10px 0;
   font-size: 2rem;
+  color: var(--text-primary);
 }
 
 .loginCard p {
@@ -35,6 +36,7 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .formGroup input {
@@ -44,6 +46,13 @@
   border-radius: 8px;
   font-size: 1rem;
   outline: none;
+  background-color: var(--input-background);
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.formGroup input:focus {
+    border-color: var(--accent-color);
 }
 
 .loginButton {
@@ -56,10 +65,15 @@
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.loginButton:hover {
+    opacity: 0.9;
 }
 
 .loginButton:disabled {
-    background-color: #a0c3e8;
+    background-color: var(--border-color);
     cursor: not-allowed;
 }
 
