@@ -1,0 +1,20 @@
+.cell {
+  cursor: pointer;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dead {
+  background-color: var(--input-background);
+}
+.dead:hover {
+  background-color: var(--background-color);
+}
+
+.alive {
+  background-color: #000000;
+}
+
+[data-theme="dark"] .alive {
+  background-color: var(--accent-color);
+}
