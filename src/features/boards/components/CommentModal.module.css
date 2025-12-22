@@ -39,17 +39,10 @@
 .closeButton {
   background: none;
   border: none;
+  font-size: 2rem;
+  line-height: 1;
   cursor: pointer;
   color: var(--text-secondary);
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.icon {
-    width: 24px;
-    height: 24px;
 }
 
 .commentList {
@@ -68,8 +61,6 @@
 
 .commentAvatar {
   font-size: 1.5rem;
-  display: flex;
-  align-items: flex-start;
 }
 
 .commentBody {
@@ -109,6 +100,8 @@
   border-radius: 20px;
   padding: 0 16px;
   outline: none;
+  background-color: var(--input-background);
+  color: var(--text-primary);
 }
 
 .commentForm button {

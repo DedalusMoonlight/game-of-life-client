@@ -8,20 +8,10 @@
   box-shadow: var(--shadow);
   z-index: 10;
   flex-shrink: 0;
-  transition: background-color 0.3s;
 }
 
 .logo {
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logoIcon {
-  width: 28px;
-  height: 28px;
-  color: var(--accent-color);
 }
 
 .logo h1 {
@@ -34,7 +24,6 @@
 .nav {
   display: flex;
   gap: 12px;
-  align-items: center;
 }
 
 .navButton {
@@ -42,33 +31,43 @@
   border: none;
   cursor: pointer;
   padding: 8px;
-  border-radius: 50%;
+  border-radius: 8px;
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
   color: var(--text-secondary);
+  text-decoration: none;
+  position: relative;
 }
 
 .navButton:hover {
   background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 .navButton.active {
-  background-color: var(--accent-color);
-  color: white;
+  background-color: transparent;
+  color: var(--accent-color);
 }
+
+.navButton.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+}
+
 
 .icon {
-  width: 24px;
-  height: 24px;
-}
-
-.separator {
-  width: 1px;
-  height: 24px;
-  background-color: var(--border-color);
-  margin: 0 4px;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
 }

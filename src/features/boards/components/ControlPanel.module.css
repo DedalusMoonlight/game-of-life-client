@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  transition: background-color 0.3s;
 }
 
 .infoGroup {
@@ -20,7 +19,6 @@
   background-color: var(--background-color);
   padding: 12px;
   border-radius: 8px;
-  transition: background-color 0.3s;
 }
 
 .label {
@@ -65,12 +63,13 @@ input[type="range"]::-webkit-slider-thumb {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  width: 100%;
+  min-width: 0; /* Предотвращаем переполнение */
 }
 
 .buttonGroup button {
     width: 36px;
     height: 36px;
+    min-width: 36px; /* Фиксированная ширина */
     border-radius: 50%;
     border: 1px solid var(--border-color);
     background-color: var(--panel-background);
@@ -79,32 +78,27 @@ input[type="range"]::-webkit-slider-thumb {
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    line-height: 1;
 }
 
 .buttonGroup button:hover {
     background-color: var(--accent-color);
     color: white;
-    border-color: var(--accent-color);
 }
 
 .sizeInput {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 auto;
+  min-width: 0; /* Позволяет input сжиматься */
   height: 36px;
   border: 1px solid var(--border-color);
-  background-color: var(--background-color);
   border-radius: 8px;
   text-align: center;
   font-size: 0.9rem;
   font-weight: 500;
+  background-color: var(--input-background);
   color: var(--text-primary);
   outline: none;
-  transition: border-color 0.2s, background-color 0.3s, color 0.3s;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
 }
 
 .sizeInput:focus {

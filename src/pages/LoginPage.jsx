@@ -22,9 +22,13 @@ export default function LoginPage() {
 
     try {
       await login(username, password);
+      // Успешный вход -> редирект туда, куда хотел юзер, или в профиль
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.message);
+      console.error(err);
+      // Обработка ошибки от axios
+      const msg = err.response?.data?.detail || "Failed to login. Check credentials.";
+      setError(msg);
     } finally {
       setIsLoading(false);
     }
@@ -34,7 +38,7 @@ export default function LoginPage() {
     <div className={styles.container}>
       <div className={styles.loginCard}>
         <h2>Login</h2>
-        <p>Use <strong>user</strong> / <strong>password</strong> to log in.</p>
+        <p>Enter your credentials to access your profile and save patterns.</p>
         <form onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
             <label htmlFor="username">Username</label>

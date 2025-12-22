@@ -32,12 +32,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
 }
 
 .avatarIcon {
-    width: 48px;
-    height: 48px;
+  width: 40px;
+  height: 40px;
+  stroke: var(--text-secondary);
 }
 
 .name {
@@ -78,6 +78,8 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 1rem;
+  background-color: var(--input-background);
+  color: var(--text-primary);
   outline: none;
 }
 
@@ -98,16 +100,14 @@
 }
 
 .saveButton,
-.logoutButton {
+.cancelButton {
   padding: 10px 20px;
   border: none;
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  transition: all 0.2s ease;
 }
 
 .saveButton {
@@ -115,13 +115,41 @@
   color: white;
 }
 
-.logoutButton {
+.saveButton:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.cancelButton {
   background-color: var(--border-color);
   color: var(--text-secondary);
-  margin-right: auto;
+}
+
+.logoutButton {
+  padding: 10px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+  background-color: var(--background-color);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-1px);
 }
 
 .btnIcon {
-    width: 18px;
-    height: 18px;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
 }

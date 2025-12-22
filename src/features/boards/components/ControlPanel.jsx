@@ -7,6 +7,7 @@ export default function ControlPanel(props) {
 
   useEffect(() => {
     if (state) {
+      // Используем актуальный размер из state
       setSizeInput(`${state.width}x${state.height}`);
     }
   }, [state?.width, state?.height]);
